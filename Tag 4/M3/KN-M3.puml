@@ -1,0 +1,66 @@
+@startuml
+title KN-M3 | Beschreibung A - Kaffeebestellung
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+class Bestellung {
+  - positionen : List<Bestellposition>
+  - zahlungsart : Zahlungsart [0..1]
+  - bestaetigt : boolean
+  - bezahlt : boolean
+  --
+  + hinzufuegen(kaffee : Kaffee, anzahl : int) : void
+  + getPositionen() : List<Bestellposition>
+  + berechneZwischensumme() : BigDecimal
+  + bestaetigen() : void
+  + waehleZahlungsart(art : Zahlungsart) : void
+  + berechneGesamtbetrag() : BigDecimal
+  + bezahlen() : boolean
+}
+
+class Bestellposition {
+  - kaffee : Kaffee
+  - anzahl : int
+  --
+  + getAnzahl() : int
+  + getKaffee() : Kaffee
+  + berechnePreis() : BigDecimal
+}
+
+class Kaffee {
+  - sorte : String
+  - preis : BigDecimal
+  --
+  + getSorte() : String
+  + getPreis() : BigDecimal
+}
+
+interface Zahlungsart {
+  + berechneGebuehr(betrag : BigDecimal) : BigDecimal
+  + bezahlen(gesamtbetrag : BigDecimal) : boolean
+}
+
+class KreditkartenService {
+  + berechneGebuehr(betrag : BigDecimal) : BigDecimal
+  + bezahlen(gesamtbetrag : BigDecimal) : boolean
+}
+
+class PostFinanceService {
+  + berechneGebuehr(betrag : BigDecimal) : BigDecimal
+  + bezahlen(gesamtbetrag : BigDecimal) : boolean
+}
+
+class DebitkartenService {
+  + berechneGebuehr(betrag : BigDecimal) : BigDecimal
+  + bezahlen(gesamtbetrag : BigDecimal) : boolean
+}
+
+Bestellung "1" *-- "0..*" Bestellposition : positionen
+Bestellposition "0..*" --> "1" Kaffee : kaffee
+Bestellung "0..*" --> "0..1" Zahlungsart : zahlungsart
+Zahlungsart <|.. KreditkartenService
+Zahlungsart <|.. PostFinanceService
+Zahlungsart <|.. DebitkartenService
+@enduml

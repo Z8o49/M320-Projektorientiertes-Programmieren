@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"Alle Klassen und Schnittstellen","u":"allclasses-index.html"},{"p":"<Unnamed>","l":"InputReader"},{"p":"<Unnamed>","l":"Responder"},{"p":"<Unnamed>","l":"Starter"},{"p":"<Unnamed>","l":"SupportSystem"}];updateSearchResults();
